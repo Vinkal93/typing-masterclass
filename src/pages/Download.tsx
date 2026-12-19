@@ -19,6 +19,7 @@ interface BeforeInstallPromptEvent extends Event {
 const DownloadPage = () => {
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [isStandalone, setIsStandalone] = useState(false);
+  const [canInstall, setCanInstall] = useState(false);
 
   useEffect(() => {
     document.title = "Download Typing Master App | Install on Windows, Android & iOS";
@@ -29,11 +30,23 @@ const DownloadPage = () => {
     setIsStandalone(standalone);
 
     const handler = (e: Event) => {
+      // Chrome/Edge fire this once the page qualifies as installable.
+      // Keep the event so the Install button can call prompt() inside the click.
       e.preventDefault();
       setInstallEvent(e as BeforeInstallPromptEvent);
+      setCanInstall(true);
+    };
+    const installed = () => {
+      setCanInstall(false);
+      setIsStandalone(true);
+      toast({ title: "App installed!", description: "Typing Master is now on your device." });
     };
     window.addEventListener("beforeinstallprompt", handler);
-    return () => window.removeEventListener("beforeinstallprompt", handler);
+    window.addEventListener("appinstalled", installed);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handler);
+      window.removeEventListener("appinstalled", installed);
+    };
   }, []);
 
   const handleInstall = async () => {
@@ -44,10 +57,11 @@ const DownloadPage = () => {
       });
       return;
     }
+    // Must run inside the click handler (user gesture) — Chrome enforces this.
     await installEvent.prompt();
     const choice = await installEvent.userChoice;
     if (choice.outcome === "accepted") {
-      toast({ title: "App installed!", description: "Typing Master is now on your device." });
+      setCanInstall(false);
     }
     setInstallEvent(null);
   };
@@ -73,9 +87,16 @@ const DownloadPage = () => {
             {isStandalone ? (
               <p className="text-sm text-muted-foreground">You are already using the installed app.</p>
             ) : (
-              <Button size="lg" onClick={handleInstall} className="gap-2">
-                <Download className="h-5 w-5" /> Install App
-              </Button>
+              <>
+                <Button size="lg" onClick={handleInstall} className="gap-2">
+                  <Download className="h-5 w-5" /> {canInstall ? "Install App Now" : "Install App"}
+                </Button>
+                <p className="text-xs text-muted-foreground text-center">
+                  {canInstall
+                    ? "Your browser is ready — clicking the button opens the install prompt."
+                    : "If the button only shows a tip, use the install icon in the browser address bar. It installs the same app."}
+                </p>
+              </>
             )}
             <p className="text-xs text-muted-foreground text-center">
               Works in Chrome, Edge, Safari and Samsung Internet. No store account needed.
