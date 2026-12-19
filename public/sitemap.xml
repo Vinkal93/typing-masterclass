@@ -10,6 +10,7 @@
   <url><loc>https://typingmaster2.vercel.app/english-typing-test</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://typingmaster2.vercel.app/wpm-calculator</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://typingmaster2.vercel.app/accuracy-calculator</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://typingmaster2.vercel.app/download</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://typingmaster2.vercel.app/lessons</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://typingmaster2.vercel.app/games</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://typingmaster2.vercel.app/progress</loc><changefreq>daily</changefreq><priority>0.6</priority></url>

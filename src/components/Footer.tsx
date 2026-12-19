@@ -35,6 +35,7 @@ const Footer = () => {
     ],
     resources: [
       { label: "Blog", path: "/blog" },
+      { label: "Download App", path: "/download" },
       { label: "Progress", path: "/progress" },
       { label: "Full History", path: "/full-history" },
       { label: "Exam History", path: "/exam-history" },

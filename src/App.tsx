@@ -62,6 +62,7 @@ import Pricing from "./pages/Pricing";
 import Checkout from "./pages/Checkout";
 import StudentProfile from "./pages/StudentProfile";
 import AdvancedLab from "./pages/AdvancedLab";
+import DownloadPage from "./pages/Download";
 
 const queryClient = new QueryClient();
 
@@ -127,6 +128,7 @@ const AppRoutes = () => {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/profile" element={<StudentProfile />} />
         <Route path="/advanced-lab" element={<AdvancedLab />} />
+        <Route path="/download" element={<DownloadPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </GlobalAccessGuard>
